@@ -10,6 +10,3 @@ The Vite build uses a relative base so engine, avatars and scripts work within r
 The distribution includes GPL-3.0 components; the full license is in LICENSE. Source links are listed above.
 
 The two binary engine files are copied from the exact npm dependency during prebuild; they are not checked into Git. The source and licenses for that version are linked above.
-
-## Поддержать проект / Support Chess Forge
-[Поддержать Chess Forge на Boosty](https://boosty.to/chessforge) — добровольная поддержка разработки. Игра остаётся бесплатной.
