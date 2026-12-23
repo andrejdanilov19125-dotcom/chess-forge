@@ -1,10 +1,13 @@
 {
   "name": "chess-forge",
-  "version": "1.0.0",
+  "version": "6.0.0",
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "prebuild": "node scripts/prepare-engine.mjs"
+    "prebuild": "node scripts/prepare-engine.mjs",
+    "postbuild": "node scripts/prepare-pwa.mjs",
+    "dev": "node scripts/prepare-engine.mjs && vite",
+    "test": "node --test"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

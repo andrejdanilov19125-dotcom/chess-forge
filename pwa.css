@@ -1,0 +1,6 @@
+.pwa-settings{margin:0 0 16px;padding:13px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel) 90%,#8d9fbd)}
+.pwa-settings h3{margin:0 0 6px;font-size:15px;letter-spacing:-.02em}
+.pwa-settings p{font-size:12px;line-height:1.55;margin:5px 0}
+.pwa-actions{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 4px}
+.pwa-actions button{flex:1 1 150px;min-height:44px;padding:8px 10px;font-size:13px}
+@media(max-width:850px){.sidebar nav button{min-height:44px}.player-info{min-width:0}.player-info strong{overflow-wrap:anywhere}.board-tools>button{min-width:0}.modal{max-width:calc(100vw - 20px)}}

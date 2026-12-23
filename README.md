@@ -1,12 +1,48 @@
-# Chess Forge
-React + Chessground + chess.js + Stockfish 19 Lite single-thread WASM. Run: npm ci && npm run build; serve dist with any static HTTP server. The game and analysis engine operate locally, with browser-local saves. Chessground and Stockfish are GPL-3.0; corresponding upstream sources: https://github.com/lichess-org/chessground (v9.2.1), https://github.com/nmrugg/stockfish.js (npm package stockfish@19.0.2). Cburnett chess pieces supplied by Chessground. This original interface is not affiliated with Chess.com.
+# Chess Forge 6.0
 
-## GitHub Pages
-1. Create a public repository and push the contents of this folder to the main branch.
-2. In Settings → Pages → Build and deployment, choose GitHub Actions.
-3. In Actions run Deploy Chess Forge if it did not run automatically.
+Бесплатная шахматная арена с локальной игрой, Stockfish 19 Lite, приватными онлайн-комнатами и карьерой. Интерфейс, игровые портреты и сохранения предыдущей версии сохраняются.
 
-The Vite build uses a relative base so engine, avatars and scripts work within repository subpaths.
-The distribution includes GPL-3.0 components; the full license is in LICENSE. Source links are listed above.
+## Возможности
 
-The two binary engine files are copied from the exact npm dependency during prebuild; they are not checked into Git. The source and licenses for that version are linked above.
+- Партии против оригинальных и пользовательских ботов, локальная игра вдвоём, контроль времени, подсказки, отмена ходов, FEN/PGN, задачи.
+- Интеллектуальный тренер с настраиваемой глубиной объяснения, стрелками и вариантами Stockfish.
+- Разбор партии по ходам с восемью категориями, графиком оценки, точностью белых и чёрных, объяснениями ошибок. Категории рассчитываются на основе оценок и вариантов реального движка. Точность и критерий гениальной жертвы — собственные метрики Chess Forge.
+- Карьера: отдельный рейтинг Elo, четыре последовательных турнира, боссы, статистика, кубки и достижения.
+- Редактор пользовательских ботов: имя, рейтинг, стиль, аватар (эмодзи или своё изображение), индивидуальные реплики и редактирование.
+- PWA с установкой на компьютер и Android в поддерживающих браузерах. После первого полного запуска приложение и Stockfish доступны офлайн.
+- Приватные онлайн-комнаты со ссылками-приглашениями, серверными шахматными часами, проверкой ходов, ничьёй, сдачей, реваншем и переподключением. Требуется отдельный бесплатный сервер (см. ниже).
+
+## Запуск и проверка
+
+Требуется Node.js 22.12+.
+
+```bash
+npm ci
+npm run dev
+npm test
+npm run build
+```
+
+Сборку из `dist/` можно обслуживать любым статическим HTTP-сервером. Vite использует относительный базовый путь, поэтому приложение работает на GitHub Pages в подкаталоге репозитория.
+
+Тяжёлые расчёты Stockfish выполняются в Web Workers. Онлайн-интерфейс и дополнительные панели анализа загружаются при обращении. На время разбора полной партии используется отдельный ограниченный по памяти экземпляр движка.
+
+## Сохранения
+
+Существующие ключи localStorage (`forge-v1`, `forge-custom-bots`, `forge-crowns`) сохранены. Новые поля добавляются без сброса существующей партии, настроек и списка ботов. Карьера использует собственный ключ; онлайн-подключение хранит ключ переподключения в браузере. Чтобы сохранить прогресс, открывайте приложение по тому же адресу GitHub Pages и не очищайте данные сайта.
+
+## Онлайн и публикация
+
+[Инструкция по развёртыванию бесплатного сервера Cloudflare Workers](server/README.md).
+
+1. В GitHub Settings → Pages → Build and deployment выберите GitHub Actions.
+2. Для общего адреса сервера добавьте переменную репозитория `VITE_ONLINE_URL` в Settings → Secrets and variables → Actions → Variables.
+3. При обновлении `main` workflow Deploy Chess Forge выполняет сборку и публикацию Pages. Его можно также запустить вручную.
+
+Пока сервер не развёрнут, доступны все локальные режимы, а онлайн-экран позволяет указать адрес работающего сервера вручную. Никаких платных подписок и рекламы.
+
+## Технологии и лицензии
+
+React, Chessground, chess.js и Stockfish 19 Lite single-thread WASM. Chessground и Stockfish распространяются по GPL-3.0; исходный код соответствующих версий — [Chessground v9.2.1](https://github.com/lichess-org/chessground) и [stockfish.js 19.0.2](https://github.com/nmrugg/stockfish.js). Фигуры Cburnett поставляются вместе с Chessground; лицензия проекта находится в `LICENSE`. Chess Forge — самостоятельный проект.
+
+Два файла движка копируются из зафиксированной npm-зависимости при сборке и не хранятся в Git.
