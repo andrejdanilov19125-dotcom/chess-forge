@@ -1,0 +1,17 @@
+{
+  "name": "chess-forge",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "prebuild": "node scripts/prepare-engine.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.2",
+    "vite": "^8.4.5"
+  }
+}
