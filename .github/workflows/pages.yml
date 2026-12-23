@@ -21,6 +21,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Check public multiplayer server
+        continue-on-error: true
+        run: node scripts/smoke-online.mjs https://chess-forge-online.chess-forge.workers.dev
       - run: npm run build
         env:
           VITE_ONLINE_URL: ${{ vars.VITE_ONLINE_URL }}
