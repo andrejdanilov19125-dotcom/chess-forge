@@ -22,18 +22,19 @@ const ASSETS=${JSON.stringify(urls)};
 const URLS=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));
 const INDEX=new URL('./index.html',self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil(
-  caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'}))))
+  caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())
 ));
 self.addEventListener('activate',event=>event.waitUntil(
-  caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())
+  caches.keys().then(keys=>{const previous=keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE);return Promise.all(previous.slice(0,-1).map(key=>caches.delete(key)))}).then(()=>self.clients.claim())
 ));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(event.request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
   if(event.request.mode==='navigate'){
-    event.respondWith(caches.open(CACHE).then(cache=>cache.match(INDEX)).then(hit=>hit||fetch(event.request)));
+    event.respondWith(fetch(event.request,{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Navigation unavailable');return response}).catch(()=>caches.open(CACHE).then(cache=>cache.match(INDEX))));
     return;
   }
-  if(URLS.has(url.href))event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(hit=>hit||fetch(event.request)));
+  if(URLS.has(url.href)){event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(hit=>hit||fetch(event.request)));return;}
+  if(url.pathname.includes('/assets/'))event.respondWith(caches.keys().then(async keys=>{for(const key of keys.filter(k=>k.startsWith(PREFIX)).reverse()){const hit=await caches.open(key).then(cache=>cache.match(event.request));if(hit)return hit;}return fetch(event.request)}));
 });
 `);

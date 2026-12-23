@@ -25,7 +25,8 @@ export function usePwa(){
         const watch=worker=>worker?.addEventListener('statechange',checkUpdate);
         watch(registration.installing);
         registration.addEventListener('updatefound',()=>watch(registration.installing));
-        navigator.serviceWorker.addEventListener('controllerchange',checkUpdate);
+        let controlled=Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)setUpdateReady(true);controlled=true;});
         checkUpdate();
         navigator.serviceWorker.ready.then(()=>setOfflineReady(true));
       }).catch(console.warn);
@@ -54,8 +55,9 @@ export function PwaSettings({pwa}){
   return <section className="pwa-settings" aria-label="Приложение">
     <h3>Chess Forge на устройстве</h3>
     <p role="status">{pwa.offlineReady?'Офлайн-игра и Stockfish готовы.':'Офлайн-ресурсы загружаются при подключении.'}</p>
-    {pwa.updateReady&&<p role="status">Обновление готово. Закройте все открытые окна Chess Forge и откройте приложение снова.</p>}
+    {pwa.updateReady&&<p role="status">Обновление готово и будет загружено при следующем открытии страницы.</p>}
     <div className="pwa-actions">
+      {pwa.updateReady&&<button type="button" onClick={()=>location.reload()}>Обновить сейчас</button>}
       {pwa.canInstall&&!pwa.installed&&<button type="button" onClick={pwa.install}>Установить приложение</button>}
       {document.fullscreenEnabled&&<button type="button" onClick={pwa.toggleFullscreen}>{pwa.fullscreen?'Выйти из полноэкранного режима':'Полноэкранный режим'}</button>}
     </div>
